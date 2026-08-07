@@ -10,5 +10,6 @@ public class YrelisCoffeeBarApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(YrelisCoffeeBarApplication.class, args);
+        System.out.println("backend corriendo");
     }
 }

@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 /** Línea de un pedido entrante. */
 public record OrderItemRequest(
         @NotBlank(message = "El identificador del producto es obligatorio.")
-        String productId,
+        String productId,  // ✅ YA TIENES ESTE CAMPO
 
         @NotNull(message = "La cantidad es obligatoria.")
         @Min(value = 1, message = "La cantidad mínima es 1.")

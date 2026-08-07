@@ -15,6 +15,9 @@ public record CreateOrderRequest(
         @NotNull(message = "El método de pago es obligatorio.")
         PaymentMethod paymentMethod,
 
+        // 🆕 NUEVO CAMPO (opcional, si no viene se asigna 1 en el servicio)
+        Integer tableNumber,
+
         @Valid
         @NotEmpty(message = "El pedido debe tener al menos un producto.")
         List<OrderItemRequest> items) {

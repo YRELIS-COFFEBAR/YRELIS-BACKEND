@@ -14,6 +14,7 @@ public record OrderResponse(
         Long id,
         Integer orderNumber,
         String customerName,
+        Integer tableNumber, // 🆕 NUEVO
         PaymentMethod paymentMethod,
         OrderStatus status,
         PaymentStatus paymentStatus,
@@ -24,6 +25,7 @@ public record OrderResponse(
         List<Item> items) {
 
     public record Item(
+            String productId,      // 🆕 NUEVO
             String productName,
             int quantity,
             BigDecimal unitPrice,
@@ -40,6 +42,7 @@ public record OrderResponse(
                 order.getId(),
                 order.getOrderNumber(),
                 order.getCustomerName(),
+                order.getTableNumber(), // 🆕
                 order.getPaymentMethod(),
                 order.getStatus(),
                 order.getPaymentStatus(),
@@ -52,6 +55,7 @@ public record OrderResponse(
 
     private static Item toItem(OrderItem it) {
         return new Item(
+                it.getProductId() != null ? it.getProductId() : "unknown",
                 it.getProductName(),
                 it.getQuantity(),
                 it.getUnitPrice(),

@@ -24,6 +24,10 @@ public class OrderItem {
     @JoinColumn(name = "order_id")
     private CustomerOrder order;
 
+    // 🆕 NUEVO CAMPO: ID del producto
+    @Column(name = "product_id", length = 50)
+    private String productId;
+
     @Column(nullable = false, length = 120)
     private String productName;
 
@@ -44,6 +48,8 @@ public class OrderItem {
     @Column(name = "addon_price", precision = 10, scale = 2)
     private BigDecimal addonPrice;
 
+    // ===== GETTERS Y SETTERS =====
+
     public Long getId() {
         return id;
     }
@@ -58,6 +64,14 @@ public class OrderItem {
 
     public void setOrder(CustomerOrder order) {
         this.order = order;
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 
     public String getProductName() {

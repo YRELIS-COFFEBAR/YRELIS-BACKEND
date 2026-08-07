@@ -34,6 +34,10 @@ public class CustomerOrder {
     @Column(name = "customer_name", nullable = false, length = 120)
     private String customerName;
 
+    // 🆕 NUEVO CAMPO: Número de mesa
+    @Column(name = "table_number")
+    private Integer tableNumber;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_method", nullable = false, length = 20)
     private PaymentMethod paymentMethod;
@@ -66,6 +70,8 @@ public class CustomerOrder {
         item.setOrder(this);
     }
 
+    // ===== GETTERS Y SETTERS =====
+
     public Long getId() {
         return id;
     }
@@ -88,6 +94,14 @@ public class CustomerOrder {
 
     public void setCustomerName(String customerName) {
         this.customerName = customerName;
+    }
+
+    public Integer getTableNumber() {
+        return tableNumber;
+    }
+
+    public void setTableNumber(Integer tableNumber) {
+        this.tableNumber = tableNumber;
     }
 
     public PaymentMethod getPaymentMethod() {
